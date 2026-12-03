@@ -48,7 +48,7 @@
         }
         
         .quiz-title { font-size: clamp(1.8rem, 5vw, 2.4rem); font-weight: 300; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1.5rem; }
-        .quiz-sub { font-size: 1rem; font-weight: 300; color: var(--bm-text); margin-bottom: 3rem; border-left: 2px solid var(--bm-accent); padding-left: 1.5rem; }
+        .quiz-sub { font-size: 1rem; font-weight: 300; color: var(--bm-text); margin-bottom: 3rem; }
 
         /* PROGRESS */
         .progress-area { margin-bottom: 3rem; }
@@ -153,7 +153,7 @@
 
 <div class="quiz-wrap">
   <div id="quiz-header-area">
-    <img src="/images/Userfiles/storage/lapes%20ziema.jpeg" alt="Žiemos nuotaika – Baltas Miškas" class="quiz-hero-img">
+    <img id="quiz-hero-img" src="/images/Userfiles/storage/lapes%20ziema.jpeg" alt="Žiemos nuotaika – Baltas Miškas" class="quiz-hero-img">
     <div class="quiz-eyebrow">Baltas Miškas · Kalėdinių dovanų gidas</div>
     <h1 class="quiz-title">Kokia kalėdinė dovana labiausiai nudžiugins?</h1>
     <div class="quiz-sub">
@@ -366,6 +366,7 @@
   }
 
   function showQuestion(idx) {
+    document.getElementById('quiz-hero-img').style.display = idx === 0 ? 'block' : 'none';
     document.querySelectorAll('.question-block').forEach(b => b.classList.remove('active'));
     document.getElementById('q' + (idx + 1)).classList.add('active');
     const pct = Math.round((idx / TOTAL) * 100);
