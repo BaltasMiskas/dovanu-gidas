@@ -1,1 +1,453 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalėdinių dovanų gidas – Baltas Miškas</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+        /* PAGRINDINIAI STILIAI */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+        :root {
+            --bm-accent: #a16207;
+            --bm-text: #1a1a1a;
+            --bm-muted: #888888;
+            --bm-border: #f0f0f0;
+            --bm-soft-bg: #fef9ee;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #ffffff;
+            color: var(--bm-text);
+            line-height: 1.8;
+            padding: 2rem 1.5rem;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .quiz-wrap { width: 100%; max-width: 600px; margin: 0 auto; }
+
+        /* HEADER */
+        .quiz-eyebrow { 
+            font-size: 0.7rem; 
+            text-transform: uppercase; 
+            letter-spacing: 0.2em; 
+            color: var(--bm-accent); 
+            font-weight: 600;
+            margin-bottom: 1rem; 
+        }
+        
+        .quiz-title { font-size: clamp(1.8rem, 5vw, 2.4rem); font-weight: 300; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1.5rem; }
+        .quiz-sub { font-size: 1rem; font-weight: 300; color: var(--bm-text); margin-bottom: 3rem; border-left: 2px solid var(--bm-accent); padding-left: 1.5rem; }
+
+        /* PROGRESS */
+        .progress-area { margin-bottom: 3rem; }
+        .progress-meta { display: flex; justify-content: space-between; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: #ccc; margin-bottom: 8px; }
+        .progress-track { height: 1px; background: var(--bm-border); }
+        .progress-fill { height: 100%; background: var(--bm-accent); transition: width 0.4s ease; }
+
+        /* KLAUSIMAI */
+        .question-block { display: none; animation: fadeIn 0.4s ease forwards; }
+        .question-block.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .q-num { font-size: 11px; color: #ccc; margin-bottom: 10px; }
+        .q-text { font-size: 1.2rem; font-weight: 400; margin-bottom: 2rem; line-height: 1.4; }
+
+        .options-list { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn {
+            background: none; border: 1px solid var(--bm-border); padding: 1.2rem;
+            text-align: left; cursor: pointer; font-size: 14px; font-family: inherit; transition: all 0.2s;
+            color: var(--bm-text);
+        }
+        .option-btn:hover { border-color: var(--bm-accent); color: var(--bm-accent); }
+        .option-btn.selected { border-color: var(--bm-accent); background: var(--bm-soft-bg); color: var(--bm-accent); font-weight: 500; }
+
+        /* REZULTATAI */
+        #result-screen { display: none; }
+        #result-screen.show { display: block; animation: fadeIn 0.6s ease; }
+        .res-name { font-size: clamp(2rem, 6vw, 3rem); font-weight: 300; margin-bottom: 0.5rem; letter-spacing: -0.02em; line-height: 1.15; }
+        .res-tagline { font-size: 1rem; font-style: italic; color: var(--bm-muted); margin-bottom: 2rem; }
+        .res-desc { font-size: 1rem; font-weight: 300; margin-bottom: 2.5rem; color: #444; }
+
+        /* PRODUKTŲ REKOMENDACIJŲ SĄRAŠAS */
+        .gift-list-title { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1rem; color: var(--bm-text); }
+        .gift-cards { display: flex; flex-direction: column; gap: 10px; margin-bottom: 3rem; }
+        .gift-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.1rem 1.2rem;
+            border: 1px solid var(--bm-border);
+            text-decoration: none;
+            color: var(--bm-text);
+            transition: all 0.2s ease;
+            background: #ffffff;
+        }
+        .gift-card:hover {
+            border-color: var(--bm-accent);
+            background: var(--bm-soft-bg);
+        }
+        .gift-card-info { display: flex; flex-direction: column; padding-right: 1rem; }
+        .gift-card-title { font-size: 14px; font-weight: 500; color: var(--bm-text); line-height: 1.4; }
+        .gift-card:hover .gift-card-title { color: var(--bm-accent); }
+        .gift-card-sub { font-size: 12px; font-weight: 300; color: var(--bm-muted); margin-top: 2px; }
+        .gift-card-arrow { font-size: 14px; color: var(--bm-accent); font-weight: 400; white-space: nowrap; }
+
+        /* BREAKDOWN */
+        .breakdown-title { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1.5rem; }
+        .breakdown-item { margin-bottom: 1rem; }
+        .breakdown-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--bm-muted); margin-bottom: 4px; }
+        .breakdown-bar-bg { height: 2px; background: var(--bm-border); width: 100%; }
+        .breakdown-bar-fill { height: 100%; background: var(--bm-accent); transition: width 1.2s ease-out; }
+
+        /* TRAITS */
+        .traits { display: flex; flex-wrap: wrap; gap: 8px; margin: 2rem 0; }
+        .trait { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--bm-accent); border: 1px solid #f0d9b0; padding: 4px 12px; }
+
+        /* NAV & CTA */
+        .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; }
+        .btn-back { background: none; border: none; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #ccc; cursor: pointer; }
+        .btn-back:disabled { opacity: 0.3; cursor: not-allowed; }
+        .btn-next { background: var(--bm-accent); color: #fff; border: none; padding: 12px 28px; cursor: pointer; text-transform: uppercase; font-size: 11px; letter-spacing: 0.15em; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .btn-next.visible { opacity: 1; pointer-events: all; }
+
+        .res-actions { display: flex; gap: 1rem; margin-top: 2.5rem; margin-bottom: 5rem; }
+        .btn-cta { 
+            background: var(--bm-accent); color: #fff; padding: 1rem 2rem; text-decoration: none; 
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600;
+            display: inline-flex; align-items: center; justify-content: center; transition: background 0.3s;
+        }
+        .btn-cta:hover { background: #854d03; }
+        .btn-retake { background: none; border: 1px solid var(--bm-border); padding: 1rem 1.5rem; cursor: pointer; font-size: 0.75rem; text-transform: uppercase; color: var(--bm-muted); letter-spacing: 0.1em; }
+
+        /* NEWSLETTER */
+        .bm-newsletter-section { border-top: 1px solid var(--bm-border); padding-top: 4rem; text-align: center; }
+        .bm-newsletter-section h3 { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1rem; }
+        .bm-newsletter-section p { font-size: 0.95rem; font-weight: 300; color: var(--bm-muted); margin-bottom: 2rem; }
+        .bm-form-row { display: flex; align-items: stretch; width: 100%; max-width: 500px; margin: 0 auto; }
+        .bm-form-row input { flex: 1; height: 48px; padding: 0 1.2rem; border: 1px solid var(--bm-accent); border-right: none; outline: none; font-size: 16px; border-radius: 0; }
+        .bm-form-row button { height: 48px; background: var(--bm-accent); color: #ffffff; border: 1px solid var(--bm-accent); padding: 0 1.8rem; cursor: pointer; text-transform: uppercase; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; border-radius: 0; }
+
+        @media (max-width: 600px) {
+            .res-actions { flex-direction: column; }
+            .bm-form-row { flex-direction: column; }
+            .bm-form-row input { border-right: 1px solid var(--bm-accent); margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-wrap">
+  <div id="quiz-header-area">
+    <div class="quiz-eyebrow">Baltas Miškas · Kalėdinių dovanų gidas</div>
+    <h1 class="quiz-title">Kokia kalėdinė dovana labiausiai nudžiugins?</h1>
+    <div class="quiz-sub">
+        Atrinkome prasmingiausias lietuvių kūrėjų dovanų idėjas – nuo švelnaus kašmyro iki rankų darbo keramikos.<br><br>
+        Atsakykite į 6 trumpus klausimus ir atraskite labiausiai tinkančią dovanos kryptį bei konkrečius pasiūlymus.
+    </div>
+  </div>
+
+  <div class="progress-area" id="progress-area">
+    <div class="progress-meta"><span id="prog-text">1 / 6 klausimas</span><span id="prog-pct">0%</span></div>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <div id="quiz-body">
+    <!-- Q1 -->
+    <div class="question-block active" id="q1">
+      <div class="q-num">01</div>
+      <div class="q-text">Koks jausmas pirmiausia turėtų aplankyti išpakavus dovaną?</div>
+      <div class="options-list">
+        <button class="option-btn" onclick="choose(0,'sweaters',this)">Prabangi šiluma ir noras iškart apsivilkti</button>
+        <button class="option-btn" onclick="choose(0,'cozy',this)">Lėtas poilsis, ramybė ir namų jaukumas</button>
+        <button class="option-btn" onclick="choose(0,'symbolic',this)">Šilta emocija, prasmė ir dėmesys asmenybei</button>
+        <button class="option-btn" onclick="choose(0,'mood',this)">Šventinė nuotaika, kvapai ir estetinis džiaugsmas</button>
+      </div>
+    </div>
+    
+    <!-- Q2 -->
+    <div class="question-block" id="q2">
+        <div class="q-num">02</div>
+        <div class="q-text">Kaip atrodo idealus šio žmogaus žiemos savaitgalis?</div>
+        <div class="options-list">
+            <button class="option-btn" onclick="choose(1,'sweaters',this)">Pasivaikščiojimas apsnigtu parku ar išvyka už miesto</button>
+            <button class="option-btn" onclick="choose(1,'cozy',this)">Rytas su knyga, šilta arbata ir minkštu pledu ant pečių</button>
+            <button class="option-btn" onclick="choose(1,'symbolic',this)">Gilus pokalbis, laikas dviese ar kūrybiniai užrašai</button>
+            <button class="option-btn" onclick="choose(1,'mood',this)">Jaukiai papuošti namai, žvakių šviesa ir mandarinų aromatas</button>
+        </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-block" id="q3">
+        <div class="q-num">03</div>
+        <div class="q-text">Koks dovanos santykis su laiku Jums atrodo svarbiausias?</div>
+        <div class="options-list">
+            <button class="option-btn" onclick="choose(2,'sweaters',this)">Ilgaamžis garderobo pagrindas, tarnausiantis daugybę žiemų</button>
+            <button class="option-btn" onclick="choose(2,'cozy',this)">Kasdienis komforto palydovas, primenantis rūpestį</button>
+            <button class="option-btn" onclick="choose(2,'symbolic',this)">Prisiminimas, suvenyras ar patirtis, išliekanti ilgam</button>
+            <button class="option-btn" onclick="choose(2,'mood',this)">Sukurta mėgautis būtent čia ir dabar – šventiniu laikotarpiu</button>
+        </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-block" id="q4">
+        <div class="q-num">04</div>
+        <div class="q-text">Kokia detalė Jums geriausiai apibūdina kokybišką dovaną?</div>
+        <div class="options-list">
+            <button class="option-btn" onclick="choose(3,'sweaters',this)">Aukščiausios kokybės natūralūs pluoštai – kašmyras ir merino vilna</button>
+            <button class="option-btn" onclick="choose(3,'cozy',this)">Švelnios tekstūros, natūralus linas, vilna ir ramios spalvos</button>
+            <button class="option-btn" onclick="choose(3,'symbolic',this)">Unikalus rankų darbas, autentiška istorija ar minties gilumas</button>
+            <button class="option-btn" onclick="choose(3,'mood',this)">Subtilūs aromatai, šventiniai akcentai ir rankų darbo keramika</button>
+        </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-block" id="q5">
+        <div class="q-num">05</div>
+        <div class="q-text">Koks dovanos mastas ir pobūdis šiuo metu aktualiausias?</div>
+        <div class="options-list">
+            <button class="option-btn" onclick="choose(4,'sweaters',this)">Svari, pagrindinė kalėdinė dovana labai artimam žmogui</button>
+            <button class="option-btn" onclick="choose(4,'cozy',this)">Praktiška, apgaubianti ir visada praverčianti dovana</button>
+            <button class="option-btn" onclick="choose(4,'symbolic',this)">Nedidelė, bet labai asmeniška ir taikli staigmena</button>
+            <button class="option-btn" onclick="choose(4,'mood',this)">Estetiška detalė namams ar šventinio stalo nuotaikai</button>
+        </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-block" id="q6">
+        <div class="q-num">06</div>
+        <div class="q-text">Jei ši dovana turėtų vieną žinutę, kokia ji būtų?</div>
+        <div class="options-list">
+            <button class="option-btn" onclick="choose(5,'sweaters',this)">„Noriu, kad tau visada būtų šilta ir jauku“</button>
+            <button class="option-btn" onclick="choose(5,'cozy',this)">„Skirk laiko sau ir pailsėk“</button>
+            <button class="option-btn" onclick="choose(5,'symbolic',this)">„Vertinu mūsų ryšį ir kiekvieną akimirką kartu“</button>
+            <button class="option-btn" onclick="choose(5,'mood',this)">„Tegul šios Kalėdos būna šviesios ir įkvepiančios“</button>
+        </div>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn-back" id="btn-back" onclick="goBack()" disabled>← Atgal</button>
+      <button class="btn-next" id="btn-next" onclick="goNext()">Toliau →</button>
+    </div>
+  </div>
+
+  <div id="result-screen">
+    <div class="quiz-eyebrow">Jūsų idealios dovanos kryptis</div>
+    <div class="res-name" id="res-name"></div>
+    <div class="res-tagline" id="res-tagline"></div>
+    <div style="width: 40px; height: 1px; background: var(--bm-accent); margin: 1.5rem 0 2rem 0;"></div>
+    <div class="res-desc" id="res-desc"></div>
+
+    <div class="gift-list-title">Atrinktos dovanų idėjos Jums:</div>
+    <div class="gift-cards" id="res-products"></div>
+    
+    <div class="breakdown-title">Suderinamumo profilis</div>
+    <div id="res-breakdown"></div>
+
+    <div class="traits" id="res-traits"></div>
+
+    <div class="res-actions">
+      <a href="https://www.baltasmiskas.lt" class="btn-cta" id="res-cta" target="_blank">Visos dovanų idėjos →</a>
+      <button class="btn-retake" onclick="retake()">Atlikti testą iš naujo</button>
+    </div>
+
+    <div class="bm-newsletter-section">
+      <h3>Naujienlaiškio prenumerata</h3>
+      <p>Informacija apie nuolaidas ir naujienas <strong>kiekvieną penktadienį.</strong></p>
+      <div id="bm-form-view">
+        <form id="bm-quiz-mailerlite" class="bm-form-row">
+          <input id="bm-quiz-email" placeholder="Jūsų el. paštas" required type="email" />
+          <button type="submit">Prenumeruoti</button>
+        </form>
+      </div>
+      <div id="bm-success-view" style="display:none; padding: 1rem 0;">
+        <p style="color: var(--bm-accent); font-weight: 500;">Ačiū! Prenumerata sėkmingai užregistruota.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const TOTAL = 6;
+  let current = 0;
+  let answers = new Array(TOTAL).fill(null);
+  const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwYZq3w7-k0BOFr-uRyr08gRBxxXa9Bvp4g-91TspT4h1RSLM3qr-wUIIIij2uqll25/exec';
+
+  const GIFTS = {
+    sweaters: { 
+      name: 'Kalėdiniai megztiniai', 
+      tagline: '„Šiluma, kuri apgaubia tarsi apkabinimas“', 
+      desc: 'Geriausia dovana yra ta, kuri sušildo tiesiogine prasme. Aukščiausios kokybės kašmyro ir merino vilnos megztiniai – tai laiko patikrinta klasika, tapsianti mylimiausiu žiemos drabužiu visai šeimai.', 
+      traits: ['Kašmyras ir merino', 'Ilgaamžė vertė', 'Šeimos tradicija'], 
+      url: 'https://www.baltasmiskas.lt/paieska?q=megztinis',
+      buttonText: 'Atrasti megztinių kolekciją →',
+      products: [
+        { title: 'Merino vilnos megztinis „David“', subtitle: 'Vilnos namai · Klasikinis vyriškas modelis', url: 'https://www.baltasmiskas.lt/vilnos-namai-merino-vilnos-megztinis-david' },
+        { title: 'Kašmyro megztukas su pynėmis „Grace“ (Baltas)', subtitle: 'Coocoomos · Šventinė elegancija moterims', url: 'https://www.baltasmiskas.lt/coocoomos-grace-kasmyro-megztukas-su-pynemis-baltas' },
+        { title: 'Vaikiškas kašmyro megztukas su pynėmis „Grace“', subtitle: 'Coocoomos · Švelniausia šiluma mažiesiems', url: 'https://www.baltasmiskas.lt/coocoomos-grace-vaikiskas-kasmyro-megztukas-su-pynemis-baltas' }
+      ]
+    },
+    cozy: { 
+      name: 'Jaukumas', 
+      tagline: '„Lėto poilsio ir namų ramybės ritualai“', 
+      desc: 'Jūs ieškote dovanos, kuri kviečia sulėtinti tempą. Minkštas vilnos pledas, natūralaus lino chalatas ar švelnios kašmyro kojinės pavers kiekvieną žiemos vakarą maža poilsio švente.', 
+      traits: ['Švelnios tekstūros', 'Lėtas poilsis', 'Praktiškas rūpestis'], 
+      url: 'https://www.baltasmiskas.lt',
+      buttonText: 'Atrasti jaukumo dovanas →',
+      products: [
+        { title: 'Kašmyro ir merino vilnos austas pledas „Camel“', subtitle: 'Coocoomos · Nepaprastas švelnumas vakarams', url: 'https://www.baltasmiskas.lt/coocoomos-kasmyro-ir-merino-vilnos-austas-pledas-camel' },
+        { title: 'Unisex chalatas iš lino ir medvilnės „Thin Striped“', subtitle: 'Magic Linen · Lėtiems savaitgalio rytams', url: 'https://www.baltasmiskas.lt/magic-linen-unisex-chalatas-is-lino-ir-medvilnes-thin-striped' },
+        { title: 'Kašmyro kojinės', subtitle: 'Coocoomos · Maža kasdienė prabanga', url: 'https://www.baltasmiskas.lt/coocoomos-kasmyro-kojines' },
+        { title: 'Puodelio ir lėkštutės rinkinys (Žalias)', subtitle: 'Arttyzenhauz · Rankų darbo keramika arbatai', url: 'https://www.baltasmiskas.lt/arttyzenhauz-puodelio-ir-lekstutes-zalias-rinkinys' }
+      ]
+    },
+    symbolic: { 
+      name: 'Simboliška dovana', 
+      tagline: '„Prasmė, ryšys ir asmeninis dėmesys“', 
+      desc: 'Svarbiausia ne dovanos dydis, o joje užkoduota mintis. Autentiški rankų darbo kūriniai, dėkingumo praktikos ir laikas dviese kuria emocinį ryšį, kuris išlieka ilgiau nei bet koks daiktas.', 
+      traits: ['Gili prasmė', 'Rankų darbas', 'Asmeniška'], 
+      url: 'https://www.baltasmiskas.lt',
+      buttonText: 'Atrasti simboliškas dovanas →',
+      products: [
+        { title: 'Dėkingumo dienoraštis', subtitle: 'Agnė Amelija · Kasdieniam sąmoningumui', url: 'https://www.baltasmiskas.lt/agne-amelija-dekingumo-dienorastis' },
+        { title: 'Keramikinė lėkštė „Mandala“', subtitle: 'Arttyzenhauz · Simboliškas rankų darbo akcentas', url: 'https://www.baltasmiskas.lt/arttyzenhauz-lekste-mandala' },
+        { title: 'Rankomis megztas eglutės žaisliukas', subtitle: 'Vyazantip · Šiltas šventinis prisiminimas', url: 'https://www.baltasmiskas.lt/vyazantip-rankomis-megztas-zaisliukas-8' },
+        { title: 'Užduočių knyga poroms „Dviese“', subtitle: 'Nebėgėda · Prasmingam laikui kartu', url: 'https://www.baltasmiskas.lt/nebegeda-uzduociu-knyga-poroms-dviese' }
+      ]
+    },
+    mood: { 
+      name: 'Kalėdų nuotaika ir estetika', 
+      tagline: '„Šventės pojūtis per kvapus ir detales“', 
+      desc: 'Kalėdos prasideda nuo atmosferos. Kūčiukų ir mandarinų aromatai, rankų darbo keramika ir subtilūs namų kvapai akimirksniu pripildo erdvę šventinio laukimo džiaugsmo.', 
+      traits: ['Šventiniai aromatai', 'Estetika', 'Kalėdų dvasia'], 
+      url: 'https://www.baltasmiskas.lt',
+      buttonText: 'Atrasti šventinę nuotaiką →',
+      products: [
+        { title: 'Namų kvapas „Christmas Wish“', subtitle: '360 Wishes · Šventinis aromatas namams', url: 'https://www.baltasmiskas.lt/360-wishes-christmas-wish-namu-kvapas' },
+        { title: 'Žvakė „Peeled Tangerines“', subtitle: 'Candlecan · Tikras Kalėdų mandarinų kvapas', url: 'https://www.baltasmiskas.lt/candlecan-zvake-peeled-tangerines' },
+        { title: 'Kūčiukų žvakė skardinėje', subtitle: 'Candlecan · Jaukus lietuviškų Kūčių akcentas', url: 'https://www.baltasmiskas.lt/candlecan-kuciuku-zvake-skardineje' },
+        { title: 'Rankų darbo keramikinis puodelis „Mandarinų sodas“', subtitle: 'Arttyzenhauz · Šventiniam rytui', url: 'https://www.baltasmiskas.lt/arttyzenhauz-ranku-darbo-keramikinis-puodelis-mandarinu-sodas' }
+      ]
+    }
+  };
+
+  const LABELS = { 
+    sweaters: 'Kalėdiniai megztiniai', 
+    cozy: 'Jaukumas', 
+    symbolic: 'Simboliška', 
+    mood: 'Kalėdų nuotaika ir estetika' 
+  };
+
+  function choose(qIdx, category, btn) {
+    const parent = document.getElementById('q' + (qIdx + 1));
+    parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    answers[qIdx] = category;
+    const n = document.getElementById('btn-next');
+    n.classList.add('visible');
+    n.textContent = qIdx === TOTAL - 1 ? 'Žiūrėti dovanų idėjas →' : 'Toliau →';
+  }
+
+  function goNext() { 
+    if (!answers[current]) return; 
+    current++; 
+    if (current >= TOTAL) showResult(); 
+    else showQuestion(current); 
+  }
+
+  function goBack() { 
+    if (current === 0) return; 
+    current--; 
+    showQuestion(current); 
+  }
+
+  function showQuestion(idx) {
+    document.querySelectorAll('.question-block').forEach(b => b.classList.remove('active'));
+    document.getElementById('q' + (idx + 1)).classList.add('active');
+    const pct = Math.round((idx / TOTAL) * 100);
+    document.getElementById('prog-fill').style.width = pct + '%';
+    document.getElementById('prog-text').textContent = (idx + 1) + ' / ' + TOTAL + ' klausimas';
+    document.getElementById('prog-pct').textContent = pct + '%';
+    document.getElementById('btn-back').disabled = idx === 0;
+    
+    const n = document.getElementById('btn-next');
+    if (answers[idx]) {
+      n.classList.add('visible');
+      n.textContent = idx === TOTAL - 1 ? 'Žiūrėti dovanų idėjas →' : 'Toliau →';
+    } else {
+      n.classList.remove('visible');
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function showResult() {
+    let finalScores = { sweaters: 0, cozy: 0, symbolic: 0, mood: 0 };
+    answers.forEach(a => { if (a && finalScores[a] !== undefined) finalScores[a]++; });
+    
+    const winnerKey = Object.entries(finalScores).sort((a, b) => b[1] - a[1])[0][0];
+    const data = GIFTS[winnerKey];
+
+    // SIUNTIMAS Į GOOGLE SHEETS
+    fetch(GOOGLE_SHEET_URL + "?winner=" + encodeURIComponent(data.name) + "&answers=" + encodeURIComponent(answers.join(", ")), { mode: 'no-cors' });
+    
+    document.getElementById('res-name').textContent = data.name;
+    document.getElementById('res-tagline').textContent = data.tagline;
+    document.getElementById('res-desc').textContent = data.desc;
+    document.getElementById('res-traits').innerHTML = data.traits.map(t => `<span class="trait">${t}</span>`).join('');
+    
+    // KONKREČIŲ PRODUKTŲ RENDERINIMAS
+    document.getElementById('res-products').innerHTML = data.products.map(p => `
+      <a href="${p.url}" class="gift-card" target="_blank" rel="noopener">
+        <div class="gift-card-info">
+          <span class="gift-card-title">${p.title}</span>
+          <span class="gift-card-sub">${p.subtitle}</span>
+        </div>
+        <span class="gift-card-arrow">Peržiūrėti →</span>
+      </a>
+    `).join('');
+
+    const cta = document.getElementById('res-cta');
+    cta.href = data.url;
+    cta.textContent = data.buttonText;
+
+    let breakdownHtml = '';
+    Object.entries(finalScores).forEach(([key, val]) => {
+        const percentage = Math.round((val / TOTAL) * 100);
+        breakdownHtml += `
+          <div class="breakdown-item">
+            <div class="breakdown-label">
+              <span>${LABELS[key]}</span>
+              <span>${percentage}%</span>
+            </div>
+            <div class="breakdown-bar-bg">
+              <div class="breakdown-bar-fill" style="width: ${percentage}%"></div>
+            </div>
+          </div>`;
+    });
+    document.getElementById('res-breakdown').innerHTML = breakdownHtml;
+
+    document.getElementById('quiz-header-area').style.display = 'none';
+    document.getElementById('progress-area').style.display = 'none';
+    document.getElementById('quiz-body').style.display = 'none';
+    document.getElementById('result-screen').classList.add('show');
+    window.scrollTo(0, 0);
+  }
+
+  function retake() { location.reload(); }
+
+  document.getElementById('bm-quiz-mailerlite').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('bm-quiz-email').value;
+    document.getElementById('bm-form-view').style.display = 'none';
+    document.getElementById('bm-success-view').style.display = 'block';
+    const url = 'https://assets.mailerlite.com/jsonp/1100412/forms/179555461223154701/subscribe?fields[email]=' + encodeURIComponent(email) + '&ml-submit=1';
+    const script = document.createElement('script');
+    script.src = url;
+    document.body.appendChild(script);
+  });
+</script>
+
+</body>
+</html>
