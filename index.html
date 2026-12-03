@@ -435,6 +435,21 @@
     document.body.appendChild(script);
   });
 </script>
+   <script>
+  function sendIframeHeight() {
+    const height = document.documentElement.scrollHeight;
+    window.parent.postMessage({ bmQuizHeight: height }, '*');
+  }
 
+  sendIframeHeight();
+  window.addEventListener('load', sendIframeHeight);
+  window.addEventListener('resize', sendIframeHeight);
+  new MutationObserver(sendIframeHeight).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class', 'style']
+  });
+</script>
 </body>
 </html>
