@@ -28,6 +28,15 @@
 
         .quiz-wrap { width: 100%; max-width: 600px; margin: 0 auto; }
 
+        /* HERO ILIUSTRAVIJA */
+        .quiz-hero-img {
+            width: 100%;
+            max-height: 340px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 2rem;
+        }
+
         /* HEADER */
         .quiz-eyebrow { 
             font-size: 0.7rem; 
@@ -73,7 +82,7 @@
 
         /* PRODUKTŲ REKOMENDACIJŲ SĄRAŠAS */
         .gift-list-title { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1rem; color: var(--bm-text); }
-        .gift-cards { display: flex; flex-direction: column; gap: 10px; margin-bottom: 3rem; }
+        .gift-cards { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2.5rem; }
         .gift-card {
             display: flex;
             justify-content: space-between;
@@ -95,13 +104,6 @@
         .gift-card-sub { font-size: 12px; font-weight: 300; color: var(--bm-muted); margin-top: 2px; }
         .gift-card-arrow { font-size: 14px; color: var(--bm-accent); font-weight: 400; white-space: nowrap; }
 
-        /* BREAKDOWN */
-        .breakdown-title { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1.5rem; }
-        .breakdown-item { margin-bottom: 1rem; }
-        .breakdown-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--bm-muted); margin-bottom: 4px; }
-        .breakdown-bar-bg { height: 2px; background: var(--bm-border); width: 100%; }
-        .breakdown-bar-fill { height: 100%; background: var(--bm-accent); transition: width 1.2s ease-out; }
-
         /* TRAITS */
         .traits { display: flex; flex-wrap: wrap; gap: 8px; margin: 2rem 0; }
         .trait { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--bm-accent); border: 1px solid #f0d9b0; padding: 4px 12px; }
@@ -113,7 +115,7 @@
         .btn-next { background: var(--bm-accent); color: #fff; border: none; padding: 12px 28px; cursor: pointer; text-transform: uppercase; font-size: 11px; letter-spacing: 0.15em; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
         .btn-next.visible { opacity: 1; pointer-events: all; }
 
-        .res-actions { display: flex; gap: 1rem; margin-top: 2.5rem; margin-bottom: 5rem; }
+        .res-actions { display: flex; gap: 1rem; margin-top: 2.5rem; margin-bottom: 3rem; }
         .btn-cta { 
             background: var(--bm-accent); color: #fff; padding: 1rem 2rem; text-decoration: none; 
             font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600;
@@ -121,6 +123,16 @@
         }
         .btn-cta:hover { background: #854d03; }
         .btn-retake { background: none; border: 1px solid var(--bm-border); padding: 1rem 1.5rem; cursor: pointer; font-size: 0.75rem; text-transform: uppercase; color: var(--bm-muted); letter-spacing: 0.1em; }
+
+        /* ŠVENTINIS PALINKĖJIMAS */
+        .holiday-wish {
+            font-size: 1.15rem;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--bm-accent);
+            text-align: center;
+            margin: 2.5rem 0 3.5rem 0;
+        }
 
         /* NEWSLETTER */
         .bm-newsletter-section { border-top: 1px solid var(--bm-border); padding-top: 4rem; text-align: center; }
@@ -141,6 +153,7 @@
 
 <div class="quiz-wrap">
   <div id="quiz-header-area">
+    <img src="/images/Userfiles/storage/lapes%20ziema.jpeg" alt="Žiemos nuotaika – Baltas Miškas" class="quiz-hero-img">
     <div class="quiz-eyebrow">Baltas Miškas · Kalėdinių dovanų gidas</div>
     <h1 class="quiz-title">Kokia kalėdinė dovana labiausiai nudžiugins?</h1>
     <div class="quiz-sub">
@@ -158,60 +171,60 @@
     <!-- Q1 -->
     <div class="question-block active" id="q1">
       <div class="q-num">01</div>
-      <div class="q-text">Koks jausmas pirmiausia turėtų aplankyti išpakavus dovaną?</div>
+      <div class="q-text">Kaip atrodo idealus šio žmogaus žiemos savaitgalis?</div>
       <div class="options-list">
-        <button class="option-btn" onclick="choose(0,'sweaters',this)">Prabangi šiluma ir noras iškart apsivilkti</button>
-        <button class="option-btn" onclick="choose(0,'cozy',this)">Lėtas poilsis, ramybė ir namų jaukumas</button>
-        <button class="option-btn" onclick="choose(0,'symbolic',this)">Šilta emocija, prasmė ir dėmesys asmenybei</button>
-        <button class="option-btn" onclick="choose(0,'mood',this)">Šventinė nuotaika, kvapai ir estetinis džiaugsmas</button>
+        <button class="option-btn" onclick="choose(0,'cozy',this)">Rytas su knyga, šilta arbata ir minkštu pledu ant pečių</button>
+        <button class="option-btn" onclick="choose(0,'mood',this)">Jaukiai papuošti namai, žvakių šviesa ir mandarinų aromatas</button>
+        <button class="option-btn" onclick="choose(0,'sweaters',this)">Pasivaikščiojimas apsnigtu parku ar išvyka už miesto</button>
+        <button class="option-btn" onclick="choose(0,'symbolic',this)">Gilus pokalbis, laikas dviese ar kūrybiniai užrašai</button>
       </div>
     </div>
     
     <!-- Q2 -->
     <div class="question-block" id="q2">
         <div class="q-num">02</div>
-        <div class="q-text">Kaip atrodo idealus šio žmogaus žiemos savaitgalis?</div>
+        <div class="q-text">Kokia detalė Jums geriausiai apibūdina kokybišką dovaną?</div>
         <div class="options-list">
-            <button class="option-btn" onclick="choose(1,'sweaters',this)">Pasivaikščiojimas apsnigtu parku ar išvyka už miesto</button>
-            <button class="option-btn" onclick="choose(1,'cozy',this)">Rytas su knyga, šilta arbata ir minkštu pledu ant pečių</button>
-            <button class="option-btn" onclick="choose(1,'symbolic',this)">Gilus pokalbis, laikas dviese ar kūrybiniai užrašai</button>
-            <button class="option-btn" onclick="choose(1,'mood',this)">Jaukiai papuošti namai, žvakių šviesa ir mandarinų aromatas</button>
+            <button class="option-btn" onclick="choose(1,'symbolic',this)">Unikalus rankų darbas, autentiška istorija ar minties gilumas</button>
+            <button class="option-btn" onclick="choose(1,'sweaters',this)">Aukščiausios kokybės natūralūs pluoštai – kašmyras ir merino vilna</button>
+            <button class="option-btn" onclick="choose(1,'mood',this)">Subtilūs aromatai, šventiniai akcentai ir rankų darbo keramika</button>
+            <button class="option-btn" onclick="choose(1,'cozy',this)">Švelnios tekstūros, natūralus linas, vilna ir ramios spalvos</button>
         </div>
     </div>
 
     <!-- Q3 -->
     <div class="question-block" id="q3">
         <div class="q-num">03</div>
-        <div class="q-text">Koks dovanos santykis su laiku Jums atrodo svarbiausias?</div>
+        <div class="q-text">Koks jausmas pirmiausia turėtų aplankyti išpakavus dovaną?</div>
         <div class="options-list">
-            <button class="option-btn" onclick="choose(2,'sweaters',this)">Ilgaamžis garderobo pagrindas, tarnausiantis daugybę žiemų</button>
-            <button class="option-btn" onclick="choose(2,'cozy',this)">Kasdienis komforto palydovas, primenantis rūpestį</button>
-            <button class="option-btn" onclick="choose(2,'symbolic',this)">Prisiminimas, suvenyras ar patirtis, išliekanti ilgam</button>
-            <button class="option-btn" onclick="choose(2,'mood',this)">Sukurta mėgautis būtent čia ir dabar – šventiniu laikotarpiu</button>
+            <button class="option-btn" onclick="choose(2,'mood',this)">Šventinė nuotaika, kvapai ir estetinis džiaugsmas</button>
+            <button class="option-btn" onclick="choose(2,'symbolic',this)">Šilta emocija, prasmė ir dėmesys asmenybei</button>
+            <button class="option-btn" onclick="choose(2,'cozy',this)">Lėtas poilsis, ramybė ir namų jaukumas</button>
+            <button class="option-btn" onclick="choose(2,'sweaters',this)">Prabangi šiluma ir noras iškart apsivilkti</button>
         </div>
     </div>
 
     <!-- Q4 -->
     <div class="question-block" id="q4">
         <div class="q-num">04</div>
-        <div class="q-text">Kokia detalė Jums geriausiai apibūdina kokybišką dovaną?</div>
+        <div class="q-text">Koks dovanos mastas ir pobūdis šiuo metu aktualiausias?</div>
         <div class="options-list">
-            <button class="option-btn" onclick="choose(3,'sweaters',this)">Aukščiausios kokybės natūralūs pluoštai – kašmyras ir merino vilna</button>
-            <button class="option-btn" onclick="choose(3,'cozy',this)">Švelnios tekstūros, natūralus linas, vilna ir ramios spalvos</button>
-            <button class="option-btn" onclick="choose(3,'symbolic',this)">Unikalus rankų darbas, autentiška istorija ar minties gilumas</button>
-            <button class="option-btn" onclick="choose(3,'mood',this)">Subtilūs aromatai, šventiniai akcentai ir rankų darbo keramika</button>
+            <button class="option-btn" onclick="choose(3,'sweaters',this)">Svari, pagrindinė kalėdinė dovana labai artimam žmogui</button>
+            <button class="option-btn" onclick="choose(3,'symbolic',this)">Nedidelė, bet labai asmeniška ir taikli staigmena</button>
+            <button class="option-btn" onclick="choose(3,'mood',this)">Estetiška detalė namams ar šventinio stalo nuotaikai</button>
+            <button class="option-btn" onclick="choose(3,'cozy',this)">Praktiška, apgaubianti ir visada praverčianti dovana</button>
         </div>
     </div>
 
     <!-- Q5 -->
     <div class="question-block" id="q5">
         <div class="q-num">05</div>
-        <div class="q-text">Koks dovanos mastas ir pobūdis šiuo metu aktualiausias?</div>
+        <div class="q-text">Koks dovanos santykis su laiku Jums atrodo svarbiausias?</div>
         <div class="options-list">
-            <button class="option-btn" onclick="choose(4,'sweaters',this)">Svari, pagrindinė kalėdinė dovana labai artimam žmogui</button>
-            <button class="option-btn" onclick="choose(4,'cozy',this)">Praktiška, apgaubianti ir visada praverčianti dovana</button>
-            <button class="option-btn" onclick="choose(4,'symbolic',this)">Nedidelė, bet labai asmeniška ir taikli staigmena</button>
-            <button class="option-btn" onclick="choose(4,'mood',this)">Estetiška detalė namams ar šventinio stalo nuotaikai</button>
+            <button class="option-btn" onclick="choose(4,'symbolic',this)">Prisiminimas, suvenyras ar patirtis, išliekanti ilgam</button>
+            <button class="option-btn" onclick="choose(4,'cozy',this)">Kasdienis komforto palydovas, primenantis rūpestį</button>
+            <button class="option-btn" onclick="choose(4,'sweaters',this)">Ilgaamžis garderobo pagrindas, tarnausiantis daugybę žiemų</button>
+            <button class="option-btn" onclick="choose(4,'mood',this)">Sukurta mėgautis būtent čia ir dabar – šventiniu laikotarpiu</button>
         </div>
     </div>
 
@@ -220,10 +233,10 @@
         <div class="q-num">06</div>
         <div class="q-text">Jei ši dovana turėtų vieną žinutę, kokia ji būtų?</div>
         <div class="options-list">
-            <button class="option-btn" onclick="choose(5,'sweaters',this)">„Noriu, kad tau visada būtų šilta ir jauku“</button>
             <button class="option-btn" onclick="choose(5,'cozy',this)">„Skirk laiko sau ir pailsėk“</button>
-            <button class="option-btn" onclick="choose(5,'symbolic',this)">„Vertinu mūsų ryšį ir kiekvieną akimirką kartu“</button>
+            <button class="option-btn" onclick="choose(5,'sweaters',this)">„Noriu, kad tau visada būtų šilta ir jauku“</button>
             <button class="option-btn" onclick="choose(5,'mood',this)">„Tegul šios Kalėdos būna šviesios ir įkvepiančios“</button>
+            <button class="option-btn" onclick="choose(5,'symbolic',this)">„Vertinu mūsų ryšį ir kiekvieną akimirką kartu“</button>
         </div>
     </div>
 
@@ -242,9 +255,6 @@
 
     <div class="gift-list-title">Atrinktos dovanų idėjos Jums:</div>
     <div class="gift-cards" id="res-products"></div>
-    
-    <div class="breakdown-title">Suderinamumo profilis</div>
-    <div id="res-breakdown"></div>
 
     <div class="traits" id="res-traits"></div>
 
@@ -252,6 +262,8 @@
       <a href="https://www.baltasmiskas.lt" class="btn-cta" id="res-cta" target="_blank">Visos dovanų idėjos →</a>
       <button class="btn-retake" onclick="retake()">Atlikti testą iš naujo</button>
     </div>
+
+    <p class="holiday-wish">Linkime Jums puikių švenčių</p>
 
     <div class="bm-newsletter-section">
       <h3>Naujienlaiškio prenumerata</h3>
@@ -273,7 +285,7 @@
   const TOTAL = 6;
   let current = 0;
   let answers = new Array(TOTAL).fill(null);
-  const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyrv6HP6o6FxF5e3-c1V-mRX_rrN1q0V8h0iHBGwjEn9Q_pCg7fcrWNdLMNi6lD9CT4/exec';
+  const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwYZq3w7-k0BOFr-uRyr08gRBxxXa9Bvp4g-91TspT4h1RSLM3qr-wUIIIij2uqll25/exec';
 
   const GIFTS = {
     sweaters: { 
@@ -299,8 +311,7 @@
       products: [
         { title: 'Kašmyro ir merino vilnos austas pledas „Camel“', subtitle: 'Coocoomos · Nepaprastas švelnumas vakarams', url: 'https://www.baltasmiskas.lt/coocoomos-kasmyro-ir-merino-vilnos-austas-pledas-camel' },
         { title: 'Unisex chalatas iš lino ir medvilnės „Thin Striped“', subtitle: 'Magic Linen · Lėtiems savaitgalio rytams', url: 'https://www.baltasmiskas.lt/magic-linen-unisex-chalatas-is-lino-ir-medvilnes-thin-striped' },
-        { title: 'Kašmyro kojinės', subtitle: 'Coocoomos · Maža kasdienė prabanga', url: 'https://www.baltasmiskas.lt/coocoomos-kasmyro-kojines' },
-        { title: 'Puodelio ir lėkštutės rinkinys (Žalias)', subtitle: 'Arttyzenhauz · Rankų darbo keramika arbatai', url: 'https://www.baltasmiskas.lt/arttyzenhauz-puodelio-ir-lekstutes-zalias-rinkinys' }
+        { title: 'Kašmyro kojinės', subtitle: 'Coocoomos · Maža kasdienė prabanga', url: 'https://www.baltasmiskas.lt/coocoomos-kasmyro-kojines' }
       ]
     },
     symbolic: { 
@@ -313,7 +324,6 @@
       products: [
         { title: 'Dėkingumo dienoraštis', subtitle: 'Agnė Amelija · Kasdieniam sąmoningumui', url: 'https://www.baltasmiskas.lt/agne-amelija-dekingumo-dienorastis' },
         { title: 'Keramikinė lėkštė „Mandala“', subtitle: 'Arttyzenhauz · Simboliškas rankų darbo akcentas', url: 'https://www.baltasmiskas.lt/arttyzenhauz-lekste-mandala' },
-        { title: 'Rankomis megztas eglutės žaisliukas', subtitle: 'Vyazantip · Šiltas šventinis prisiminimas', url: 'https://www.baltasmiskas.lt/vyazantip-rankomis-megztas-zaisliukas-8' },
         { title: 'Užduočių knyga poroms „Dviese“', subtitle: 'Nebėgėda · Prasmingam laikui kartu', url: 'https://www.baltasmiskas.lt/nebegeda-uzduociu-knyga-poroms-dviese' }
       ]
     },
@@ -326,18 +336,10 @@
       buttonText: 'Atrasti šventinę nuotaiką →',
       products: [
         { title: 'Namų kvapas „Christmas Wish“', subtitle: '360 Wishes · Šventinis aromatas namams', url: 'https://www.baltasmiskas.lt/360-wishes-christmas-wish-namu-kvapas' },
-        { title: 'Žvakė „Peeled Tangerines“', subtitle: 'Candlecan · Tikras Kalėdų mandarinų kvapas', url: 'https://www.baltasmiskas.lt/candlecan-zvake-peeled-tangerines' },
         { title: 'Kūčiukų žvakė skardinėje', subtitle: 'Candlecan · Jaukus lietuviškų Kūčių akcentas', url: 'https://www.baltasmiskas.lt/candlecan-kuciuku-zvake-skardineje' },
         { title: 'Rankų darbo keramikinis puodelis „Mandarinų sodas“', subtitle: 'Arttyzenhauz · Šventiniam rytui', url: 'https://www.baltasmiskas.lt/arttyzenhauz-ranku-darbo-keramikinis-puodelis-mandarinu-sodas' }
       ]
     }
-  };
-
-  const LABELS = { 
-    sweaters: 'Kalėdiniai megztiniai', 
-    cozy: 'Jaukumas', 
-    symbolic: 'Simboliška', 
-    mood: 'Kalėdų nuotaika ir estetika' 
   };
 
   function choose(qIdx, category, btn) {
@@ -397,8 +399,8 @@
     document.getElementById('res-desc').textContent = data.desc;
     document.getElementById('res-traits').innerHTML = data.traits.map(t => `<span class="trait">${t}</span>`).join('');
     
-    // KONKREČIŲ PRODUKTŲ RENDERINIMAS
-    document.getElementById('res-products').innerHTML = data.products.map(p => `
+    // KONKREČIŲ PRODUKTŲ RENDERINIMAS (MAX 3)
+    document.getElementById('res-products').innerHTML = data.products.slice(0, 3).map(p => `
       <a href="${p.url}" class="gift-card" target="_blank" rel="noopener">
         <div class="gift-card-info">
           <span class="gift-card-title">${p.title}</span>
@@ -411,22 +413,6 @@
     const cta = document.getElementById('res-cta');
     cta.href = data.url;
     cta.textContent = data.buttonText;
-
-    let breakdownHtml = '';
-    Object.entries(finalScores).forEach(([key, val]) => {
-        const percentage = Math.round((val / TOTAL) * 100);
-        breakdownHtml += `
-          <div class="breakdown-item">
-            <div class="breakdown-label">
-              <span>${LABELS[key]}</span>
-              <span>${percentage}%</span>
-            </div>
-            <div class="breakdown-bar-bg">
-              <div class="breakdown-bar-fill" style="width: ${percentage}%"></div>
-            </div>
-          </div>`;
-    });
-    document.getElementById('res-breakdown').innerHTML = breakdownHtml;
 
     document.getElementById('quiz-header-area').style.display = 'none';
     document.getElementById('progress-area').style.display = 'none';
