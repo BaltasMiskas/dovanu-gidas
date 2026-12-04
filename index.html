@@ -152,12 +152,13 @@
 <body>
 
 <div class="quiz-wrap">
+  <img id="quiz-hero-img" src="https://www.baltasmiskas.lt/images/Userfiles/storage/lapes ziema.jpeg" alt="Žiemos nuotaika – Baltas Miškas" class="quiz-hero-img">
+
   <div id="quiz-header-area">
-    <img id="quiz-hero-img" src="https://www.baltasmiskas.lt/images/Userfiles/storage/lapes ziema.jpeg" alt="Žiemos nuotaika – Baltas Miškas" class="quiz-hero-img">
     <div class="quiz-eyebrow">Baltas Miškas · Kalėdinių dovanų gidas</div>
     <h1 class="quiz-title">Kokia kalėdinė dovana labiausiai nudžiugins?</h1>
     <div class="quiz-sub">
-        Atrinkome prasmingiausias lietuvių kūrėjų dovanų idėjas – nuo švelnaus kašmyro iki rankų darbo keramikos.<br><br>
+        Atrinkome eilę žavingų lietuvių kūrėjų dovanų idėjų – nuo švelnaus kašmyro iki rankų darbo keramikos.<br><br>
         Atsakykite į 6 trumpus klausimus ir atraskite labiausiai tinkančią dovanos kryptį bei konkrečius pasiūlymus.
     </div>
   </div>
@@ -366,7 +367,6 @@
   }
 
   function showQuestion(idx) {
-    document.getElementById('quiz-hero-img').style.display = idx === 0 ? 'block' : 'none';
     document.querySelectorAll('.question-block').forEach(b => b.classList.remove('active'));
     document.getElementById('q' + (idx + 1)).classList.add('active');
     const pct = Math.round((idx / TOTAL) * 100);
@@ -387,9 +387,16 @@
 
   function showResult() {
     let finalScores = { sweaters: 0, cozy: 0, symbolic: 0, mood: 0 };
-    answers.forEach(a => { if (a && finalScores[a] !== undefined) finalScores[a]++; });
-    
-    const winnerKey = Object.entries(finalScores).sort((a, b) => b[1] - a[1])[0][0];
+    answers.forEach(a => {
+      if (a && finalScores[a] !== undefined) finalScores[a]++;
+    });
+
+    const maxScore = Math.max(...Object.values(finalScores));
+    const topCandidates = Object.entries(finalScores)
+      .filter(([, score]) => score === maxScore)
+      .map(([key]) => key);
+
+    const winnerKey = topCandidates[Math.floor(Math.random() * topCandidates.length)];
     const data = GIFTS[winnerKey];
 
     // SIUNTIMAS Į GOOGLE SHEETS
@@ -435,9 +442,11 @@
     document.body.appendChild(script);
   });
 </script>
-   <script>
+
+<script>
   function sendIframeHeight() {
-    const height = document.documentElement.scrollHeight;
+    const wrap = document.querySelector('.quiz-wrap');
+    const height = wrap ? wrap.offsetHeight + 64 : document.documentElement.scrollHeight;
     window.parent.postMessage({ bmQuizHeight: height }, '*');
   }
 
@@ -451,5 +460,6 @@
     attributeFilter: ['class', 'style']
   });
 </script>
+
 </body>
 </html>
